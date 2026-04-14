@@ -16,4 +16,4 @@ fi
 # Autoload functions.
 fpath=("${0:h}/functions" $fpath)
 
-autoload -Uz lln cdd mkln
+autoload -Uz lsln cdln mkln

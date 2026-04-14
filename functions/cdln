@@ -1,7 +1,7 @@
 #
 # Change directory to a symlink entry in $SLINKS_DIR (resolved).
 #
-# Usage: cdd <name>
+# Usage: cdln <name>
 #
 
 emulate -L zsh
@@ -9,13 +9,13 @@ emulate -L zsh
 local dir=${SLINKS_DIR:-$HOME/slinks}
 
 if (( $# < 1 )); then
-  print -u2 "cdd: missing symlink name (expected entry under $dir)"
+  print -u2 "cdln: missing symlink name (expected entry under $dir)"
   return 2
 fi
 
 local target=$dir/$1
 if [[ ! -e $target ]]; then
-  print -u2 "cdd: no such entry: $target"
+  print -u2 "cdln: no such entry: $target"
   return 1
 fi
 

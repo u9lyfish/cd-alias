@@ -8,9 +8,9 @@ them by short name.
 
 | Function      | What it does                                                       |
 | ------------- | ------------------------------------------------------------------ |
-| `lln`         | List entries as `name -> resolved-target`.                         |
-| `cdd <name>`  | `cd` into the resolved target of `$SLINKS_DIR/<name>`.             |
-| `mkln [name]` | Symlink the current directory into `$SLINKS_DIR` (default: `$PWD:t`). |
+| `lsln`         | List entries as `name -> resolved-target`.                         |
+| `cdln <name>`  | `cd` into the resolved target of `$SLINKS_DIR/<name>`.             |
+| `mkln [name]`  | Symlink the current directory into `$SLINKS_DIR` (default: `$PWD:t`). |
 
 Default registry directory: `~/slinks`. Override by setting `SLINKS_DIR` before
 the module is loaded.
@@ -20,8 +20,8 @@ the module is loaded.
 ```zsh
 cd ~/work/tmates
 mkln tm                  # creates ~/slinks/tm -> ~/work/tmates
-lln                      # tm -> /Users/you/work/tmates
-cdd tm                   # jumps to /Users/you/work/tmates
+lsln                     # tm -> /Users/you/work/tmates
+cdln tm                  # jumps to /Users/you/work/tmates
 ```
 
 ## Install
