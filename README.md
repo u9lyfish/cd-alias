@@ -29,7 +29,7 @@ cdln tm                  # jumps to /Users/you/work/tmates
 Clone into Prezto's modules directory:
 
 ```zsh
-git clone https://github.com/u9lyfish/prezto-slinks.git \
+git clone git@code.byted.org:liuyuyang.benjamin/prezto-slinks.git \ 
   "${ZPREZTODIR:-$HOME/.zprezto}/modules/slinks"
 ```
 
