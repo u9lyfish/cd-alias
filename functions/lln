@@ -1,0 +1,12 @@
+#
+# List symlinks in $SLINKS_DIR as "name -> resolved-target".
+#
+
+emulate -L zsh
+
+local dir=${SLINKS_DIR:-$HOME/slinks}
+local f
+
+for f in $dir/*(@N); do
+  print -r -- "${f:t} -> ${f:A}"
+done

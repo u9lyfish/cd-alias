@@ -1,0 +1,13 @@
+#
+# Symlink the current directory into $SLINKS_DIR.
+#
+# Usage: mkln [name]   # defaults to the current directory's basename
+#
+
+emulate -L zsh
+
+local dir=${SLINKS_DIR:-$HOME/slinks}
+local name=${1:-${PWD:t}}
+
+mkdir -p -- "$dir"
+ln -s -- "$PWD" "$dir/$name"

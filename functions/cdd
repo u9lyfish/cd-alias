@@ -1,0 +1,22 @@
+#
+# Change directory to a symlink entry in $SLINKS_DIR (resolved).
+#
+# Usage: cdd <name>
+#
+
+emulate -L zsh
+
+local dir=${SLINKS_DIR:-$HOME/slinks}
+
+if (( $# < 1 )); then
+  print -u2 "cdd: missing symlink name (expected entry under $dir)"
+  return 2
+fi
+
+local target=$dir/$1
+if [[ ! -e $target ]]; then
+  print -u2 "cdd: no such entry: $target"
+  return 1
+fi
+
+cd -- "${target:A}"

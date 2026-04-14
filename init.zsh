@@ -1,0 +1,19 @@
+#
+# Manage ~/slinks — a flat directory of symlinks to frequently visited paths.
+#
+# Authors:
+#   liuyuyang
+#
+
+# Return if requirements are not met.
+if [[ $TERM == 'dumb' ]]; then
+  return 1
+fi
+
+# Where the symlink registry lives. Override before loading the module.
+: ${SLINKS_DIR:=$HOME/slinks}
+
+# Autoload functions.
+fpath=("${0:h}/functions" $fpath)
+
+autoload -Uz lln cdd mkln
