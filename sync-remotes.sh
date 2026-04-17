@@ -9,8 +9,8 @@
 
 set -euo pipefail
 
-GITHUB_URL="git@github.com:u9lyfish/prezto-slinks.git"
-BYTED_URL="git@code.byted.org:liuyuyang.benjamin/prezto-slinks.git"
+GITHUB_URL="git@github.com:u9lyfish/cd-alias.git"
+BYTED_URL="git@code.byted.org:liuyuyang.benjamin/cd-alias.git"
 
 BRANCH=$(git symbolic-ref --short HEAD)
 

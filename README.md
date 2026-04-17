@@ -29,7 +29,7 @@ cda tm                   # jumps to /Users/you/work/tmates
 Clone into Prezto's modules directory:
 
 ```zsh
-git clone git@github.com:u9lyfish/prezto-slinks.git \ 
+git clone git@github.com:u9lyfish/cd-alias.git \ 
   "${ZPREZTODIR:-$HOME/.zprezto}/modules/cd-alias"
 ```
 
