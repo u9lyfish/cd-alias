@@ -50,7 +50,7 @@ Reload your shell: `exec zsh`.
 `init.zsh` has no Prezto-specific calls, so any zsh setup can source it:
 
 ```zsh
-source /path/to/prezto-slinks/init.zsh
+source /path/to/cd-alias/init.zsh
 ```
 
 Or load via a plugin manager (Zinit, Antidote, etc.) that points at this repo.
