@@ -31,7 +31,7 @@ sed -i '' "s|${GITHUB_URL}|${BYTED_URL}|g" README.md
 git add README.md
 git commit --quiet --amend --no-edit
 
-git push byted HEAD:"$BRANCH" --force
+git push byted HEAD:"refs/heads/$BRANCH" --force
 
 git checkout "$BRANCH" --quiet
 
