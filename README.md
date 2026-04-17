@@ -1,4 +1,4 @@
-# Slinks
+# cd-alias
 
 A tiny [Prezto](https://github.com/sorin-ionescu/prezto) module for managing a
 flat directory of symlinks to your frequently visited paths — and jumping to
@@ -6,22 +6,22 @@ them by short name.
 
 ## Functions
 
-| Function      | What it does                                                       |
-| ------------- | ------------------------------------------------------------------ |
-| `lsln`         | List entries as `name -> resolved-target`.                         |
-| `cdln <name>`  | `cd` into the resolved target of `$SLINKS_DIR/<name>`.             |
-| `mkln [name]`  | Symlink the current directory into `$SLINKS_DIR` (default: `$PWD:t`). |
+| Function       | What it does                                                       |
+| -------------- | ------------------------------------------------------------------ |
+| `cda <name>`   | `cd` into the resolved target of `$CD_ALIAS_DIR/<name>`.           |
+| `cda-ls`       | List entries as `name -> resolved-target`.                         |
+| `cda-mk [name]`| Symlink the current directory into `$CD_ALIAS_DIR` (default: `$PWD:t`). |
 
-Default registry directory: `~/slinks`. Override by setting `SLINKS_DIR` before
+Default registry directory: `~/cd-alias`. Override by setting `CD_ALIAS_DIR` before
 the module is loaded.
 
 ## Example
 
 ```zsh
 cd ~/work/tmates
-mkln tm                  # creates ~/slinks/tm -> ~/work/tmates
-lsln                     # tm -> /Users/you/work/tmates
-cdln tm                  # jumps to /Users/you/work/tmates
+cda-mk tm                # creates ~/cd-alias/tm -> ~/work/tmates
+cda-ls                   # tm -> /Users/you/work/tmates
+cda tm                   # jumps to /Users/you/work/tmates
 ```
 
 ## Install
@@ -29,18 +29,18 @@ cdln tm                  # jumps to /Users/you/work/tmates
 Clone into Prezto's modules directory:
 
 ```zsh
-git clone git@code.byted.org:liuyuyang.benjamin/prezto-slinks.git \ 
-  "${ZPREZTODIR:-$HOME/.zprezto}/modules/slinks"
+git clone git@github.com:u9lyfish/prezto-slinks.git \ 
+  "${ZPREZTODIR:-$HOME/.zprezto}/modules/cd-alias"
 ```
 
-Then add `'slinks'` to the `pmodule` list in `~/.zpreztorc`:
+Then add `'cd-alias'` to the `pmodule` list in `~/.zpreztorc`:
 
 ```zsh
 zstyle ':prezto:load' pmodule \
   'environment' \
   'terminal' \
   # ...existing modules...
-  'slinks'
+  'cd-alias'
 ```
 
 Reload your shell: `exec zsh`.

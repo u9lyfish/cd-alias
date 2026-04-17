@@ -1,5 +1,5 @@
 #
-# Manage ~/slinks — a flat directory of symlinks to frequently visited paths.
+# Manage ~/cd-alias — a flat directory of symlinks to frequently visited paths.
 #
 # Authors:
 #   liuyuyang
@@ -11,9 +11,9 @@ if [[ $TERM == 'dumb' ]]; then
 fi
 
 # Where the symlink registry lives. Override before loading the module.
-: ${SLINKS_DIR:=$HOME/slinks}
+: ${CD_ALIAS_DIR:=$HOME/cd-alias}
 
 # Autoload functions.
 fpath=("${0:h}/functions" $fpath)
 
-autoload -Uz lsln cdln mkln
+autoload -Uz cda cda-ls cda-mk

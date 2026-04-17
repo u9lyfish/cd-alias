@@ -1,0 +1,13 @@
+#
+# Symlink the current directory into $CD_ALIAS_DIR.
+#
+# Usage: cda-mk [name]   # defaults to the current directory's basename
+#
+
+emulate -L zsh
+
+local dir=${CD_ALIAS_DIR:-$HOME/cd-alias}
+local name=${1:-${PWD:t}}
+
+mkdir -p -- "$dir"
+ln -s -- "$PWD" "$dir/$name"

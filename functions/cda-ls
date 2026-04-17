@@ -1,0 +1,12 @@
+#
+# List symlinks in $CD_ALIAS_DIR as "name -> resolved-target".
+#
+
+emulate -L zsh
+
+local dir=${CD_ALIAS_DIR:-$HOME/cd-alias}
+local f
+
+for f in $dir/*(@N); do
+  print -r -- "${f:t} -> ${f:A}"
+done
