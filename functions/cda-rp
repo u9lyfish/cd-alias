@@ -1,0 +1,22 @@
+#
+# Print the resolved path for a symlink entry in $CD_ALIAS_DIR.
+#
+# Usage: cda-rp <name>
+#
+
+emulate -L zsh
+
+local dir=${CD_ALIAS_DIR:-$HOME/cd-alias}
+
+if (( $# < 1 )); then
+  print -u2 "cda-rp: missing symlink name (expected entry under $dir)"
+  return 2
+fi
+
+local target=$dir/$1
+if [[ ! -e $target ]]; then
+  print -u2 "cda-rp: no such entry: $target"
+  return 1
+fi
+
+print -r -- "${target:A}"

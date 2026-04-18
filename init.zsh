@@ -16,4 +16,4 @@ fi
 # Autoload functions.
 fpath=("${0:h}/functions" $fpath)
 
-autoload -Uz cda cda-ls cda-mk
+autoload -Uz cda cda-ls cda-mk cda-rp

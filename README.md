@@ -11,6 +11,7 @@ them by short name.
 | `cda <name>`   | `cd` into the resolved target of `$CD_ALIAS_DIR/<name>`.           |
 | `cda-ls`       | List entries as `name -> resolved-target`.                         |
 | `cda-mk [name]`| Symlink the current directory into `$CD_ALIAS_DIR` (default: `$PWD:t`). |
+| `cda-rp <name>`| Print the resolved path of `$CD_ALIAS_DIR/<name>`.                     |
 
 Default registry directory: `~/cd-alias`. Override by setting `CD_ALIAS_DIR` before
 the module is loaded.
@@ -18,10 +19,11 @@ the module is loaded.
 ## Example
 
 ```zsh
-cd ~/work/tmates
-cda-mk tm                # creates ~/cd-alias/tm -> ~/work/tmates
-cda-ls                   # tm -> /Users/you/work/tmates
-cda tm                   # jumps to /Users/you/work/tmates
+cd ~/path/to/workspace/my-awesome-project
+cda-mk myap              # creates ~/cd-alias/myap -> ~/path/to/workspace/my-awesome-project
+cda-ls                   # myap -> /Users/you/path/to/workspace/my-awesome-project
+cda myap                 # jumps to /Users/you/path/to/workspace/my-awesome-project
+cda-rp myap              # prints /Users/you/path/to/workspace/my-awesome-project
 ```
 
 ## Install
@@ -50,7 +52,8 @@ Reload your shell: `exec zsh`.
 `init.zsh` has no Prezto-specific calls, so any zsh setup can source it:
 
 ```zsh
-source /path/to/cd-alias/init.zsh
+git clone git@github.com:u9lyfish/cd-alias.git
+source ./cd-alias/init.zsh
 ```
 
 Or load via a plugin manager (Zinit, Antidote, etc.) that points at this repo.
